@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!--
+  MASTER PROSE — CONTACT PAGE  (Navy/Gold/Cream · Brand v4)
+  WordPress slug: /contact
+
+  REPLACE ALL [PLACEHOLDER] items before going live:
+    • [YOUR EMAIL ADDRESS]
+    • [YOUR CITY, STATE]
+    • [YOUR TWITTER HANDLE]
+    • [YOUR LINKEDIN URL]
+    • [YOUR GITHUB URL]
+
+  FORM SETUP IN WORDPRESS:
+    Replace the <form> block with a WPForms shortcode:
+    [wpforms id="YOUR_FORM_ID"]
+    Configure the form in WPForms to send to your email address.
+    WPForms Lite is free and pre-built for exactly this layout.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Master Prose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a3055; --navy-dark: #0f1f38; --navy-mid: #2a4a7f;
+      --navy-bg: rgba(26,48,85,0.07); --navy-border: rgba(26,48,85,0.16);
+      --gold: #c9a84c; --gold-dark: #a8872e;
+      --gold-bg: rgba(201,168,76,0.10); --gold-border: rgba(201,168,76,0.28);
+      --cream: #f0ebe0; --cream-2: #e5dfd0; --cream-card: #f7f4ed;
+      --border: #d4cdc0; --muted: #6b7280; --body: #3d4a5c;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans', sans-serif; background: var(--cream); color: var(--navy-dark); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+    h1,h2,h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .overline { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 16px; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:200; height:68px; padding:0 40px; display:flex; align-items:center; justify-content:space-between; background:rgba(240,235,224,0.90); backdrop-filter:blur(20px); border-bottom:1px solid rgba(212,205,192,0.6); }
+    .nav-brand { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--navy-dark); }
+    .nav-brand span { color:var(--gold); }
+    .nav-links { display:flex; align-items:center; gap:6px; }
+    .nav-links a { font-size:0.85rem; font-weight:500; color:var(--muted); padding:7px 12px; border-radius:6px; transition:all 0.15s; }
+    .nav-links a:hover { color:var(--navy-dark); background:var(--navy-bg); }
+    .nav-cta { background:var(--gold)!important; color:#fff!important; border-radius:7px; font-weight:600!important; }
+    .nav-cta:hover { background:var(--gold-dark)!important; }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 140px 0 80px;
+      background: var(--navy-dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08), transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(42,74,127,0.20), transparent 50%);
+      pointer-events: none;
+    }
+    .page-header span { color: rgba(240,235,224,0.45); position: relative; z-index:1; }
+    .page-header h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 700; line-height: 1.06; letter-spacing: -0.04em;
+      color: var(--cream); margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .page-header h1 em { font-style: italic; color: var(--gold); }
+    .page-header p {
+      font-size: 1.1rem; line-height: 1.75; color: rgba(240,235,224,0.65);
+      max-width: 500px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    /* CONTACT LAYOUT */
+    .contact-section { padding: 100px 0; background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* LEFT COLUMN — info cards */
+    .contact-info { display: flex; flex-direction: column; gap: 0; }
+    .info-card {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .info-card:first-child { padding-top: 0; }
+    .info-card:last-child { border-bottom: none; }
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 0.95rem; font-weight: 500; color: var(--navy-dark); line-height: 1.5;
+    }
+    .info-sub {
+      font-size: 0.82rem; color: var(--muted); margin-top: 3px;
+    }
+
+    /* Social links */
+    .social-row { display: flex; gap: 10px; margin-top: 32px; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 9px 16px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff; color: var(--body);
+      transition: all 0.2s ease;
+    }
+    .social-btn:hover { border-color: var(--navy-border); color: var(--navy); background: var(--navy-bg); }
+
+    /* Availability note */
+    .availability-note {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+    }
+    .availability-note .note-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold-dark); margin-bottom: 8px;
+    }
+    .availability-note p {
+      font-size: 0.85rem; color: var(--body); line-height: 1.6;
+    }
+
+    /* RIGHT COLUMN — form */
+    .contact-form-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--navy-dark); margin-bottom: 8px;
+    }
+    .form-subtitle {
+      font-size: 0.9rem; color: var(--muted);
+      margin-bottom: 36px; line-height: 1.6;
+    }
+
+    /* Form fields */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 16px; }
+    .field label {
+      font-size: 0.78rem; font-weight: 600; color: var(--navy-dark);
+      margin-bottom: 7px; letter-spacing: 0.02em;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem; color: var(--navy-dark);
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--navy-border);
+      box-shadow: 0 0 0 3px var(--navy-bg);
+      background: #fff;
+    }
+    .field textarea { resize: vertical; min-height: 130px; line-height: 1.65; }
+    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+
+    .form-submit {
+      display: block; width: 100%;
+      padding: 16px; border-radius: 10px;
+      background: var(--gold); color: #fff;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 18px rgba(201,168,76,0.30);
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.40); }
+    .form-note {
+      font-size: 0.75rem; color: var(--muted);
+      text-align: center; margin-top: 12px;
+    }
+
+    /* USE CASES */
+    .uses-section { padding: 80px 0; background: var(--cream-2); }
+    .uses-header { text-align: center; margin-bottom: 56px; }
+    .uses-header h2 { font-size: clamp(1.6rem,3vw,2.2rem); font-weight:700; letter-spacing:-0.02em; color:var(--navy-dark); margin-bottom:10px; }
+    .uses-header p { font-size:0.95rem; color:var(--muted); }
+    .uses-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .use-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+      transition: all 0.2s ease;
+    }
+    .use-card:hover { transform: translateY(-3px); box-shadow: 0 16px 48px var(--navy-bg); border-color: var(--navy-border); }
+    .use-icon { font-size: 1.6rem; margin-bottom: 14px; }
+    .use-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy-dark); margin-bottom: 8px; }
+    .use-desc { font-size: 0.84rem; color: var(--body); line-height: 1.68; }
+
+    /* FAQ MINI */
+    .faq-mini { padding: 80px 0; background: var(--cream-card); }
+    .faq-inner { max-width: 800px; margin: 0 auto; padding: 0 40px; }
+    .faq-mini h2 { font-size: clamp(1.5rem,2.5vw,2rem); font-weight: 700; text-align:center; color: var(--navy-dark); margin-bottom: 48px; }
+    .faq-item { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy-dark); margin-bottom: 8px; }
+    .faq-a { font-size: 0.87rem; color: var(--body); line-height: 1.7; }
+
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .uses-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .field-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 32px 24px; }
+      .uses-grid { grid-template-columns: 1fr; }
+      .social-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Master<span>Prose</span></div>
+  <div class="nav-links">
+    <a href="/applications">Applications</a>
+    <a href="/about">About</a>
+    <a href="/blog">Blog</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/applications/forge" class="nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- ══ PAGE HEADER ══════════════════════════════════════════════ -->
+<section class="page-header">
+  <span class="overline">Get in Touch</span>
+  <h1>Let's talk about<br>your <em>writing</em></h1>
+  <p>Whether you have a question about the platform, want to discuss a partnership, or just want to say hello — we'd love to hear from you.</p>
+</section>
+
+<!-- ══ CONTACT FORM + INFO ═══════════════════════════════════════ -->
+<section class="contact-section">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <!-- LEFT: Contact Details -->
+      <div>
+        <span class="overline">Contact Information</span>
+
+        <div class="contact-info">
+          <div class="info-card">
+            <div class="info-icon" style="background:var(--gold-bg);">✉️</div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-value">
+                <!-- REPLACE with your real email address -->
+                <a href="mailto:[YOUR EMAIL ADDRESS]" style="color:var(--navy);">[YOUR EMAIL ADDRESS]</a>
+              </div>
+              <div class="info-sub">We reply within 1 business day</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon" style="background:var(--navy-bg);">📍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-value">[YOUR CITY, STATE]</div>
+              <div class="info-sub">University of Georgia</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon" style="background:rgba(16,185,129,0.10);">🕐</div>
+            <div>
+              <div class="info-label">Response Time</div>
+              <div class="info-value">Within 24 hours</div>
+              <div class="info-sub">Monday – Friday, 9am – 5pm ET</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-row">
+          <!-- REPLACE href values with real URLs -->
+          <a href="https://twitter.com/[YOUR TWITTER HANDLE]" class="social-btn" target="_blank" rel="noopener">𝕏 Twitter</a>
+          <a href="[YOUR LINKEDIN URL]" class="social-btn" target="_blank" rel="noopener">in LinkedIn</a>
+          <a href="[YOUR GITHUB URL]" class="social-btn" target="_blank" rel="noopener">⌥ GitHub</a>
+        </div>
+
+        <!-- Availability Note -->
+        <div class="availability-note">
+          <div class="note-label">For Writers</div>
+          <p>If you're a writer with a question about using any of the Master Prose applications, the fastest route is our <a href="/blog" style="color:var(--gold-dark);font-weight:600;">documentation and blog</a> — or email us directly and we'll get back to you personally.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div class="contact-form-wrap">
+        <div class="form-title">Send us a message</div>
+        <p class="form-subtitle">Fill out the form below and we'll get back to you within one business day.</p>
+
+        <!--
+          WORDPRESS: Replace this entire <form> block with:
+          [wpforms id="YOUR_FORM_ID"]
+
+          Set up the form in WPForms with these fields:
+          - First Name (text, required)
+          - Last Name (text, required)
+          - Email (email, required)
+          - I am a... (dropdown, required)
+          - Subject (text, required)
+          - Message (textarea, required)
+          Configure notification to send to [YOUR EMAIL ADDRESS]
+        -->
+        <form action="#" method="POST">
+          <div class="field-row">
+            <div class="field">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="first_name" placeholder="Jane" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="last_name" placeholder="Austen" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="field">
+            <label for="role">I am a…</label>
+            <select id="role" name="role">
+              <option value="">Select one</option>
+              <option>Fiction writer</option>
+              <option>Nonfiction author</option>
+              <option>Writing coach or educator</option>
+              <option>Publisher or agent</option>
+              <option>Journalist or press</option>
+              <option>Potential investor or partner</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subject">Subject *</label>
+            <input type="text" id="subject" name="subject" placeholder="Question about Forge Pro" required>
+          </div>
+          <div class="field">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Tell us what's on your mind…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+          <p class="form-note">We never share your information. See our <a href="/privacy-policy" style="color:var(--navy);">Privacy Policy</a>.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO REACHES OUT ═══════════════════════════════════════════ -->
+<section class="uses-section">
+  <div class="wrap">
+    <div class="uses-header">
+      <span class="overline">Who Gets in Touch</span>
+      <h2>We hear from all kinds of writers</h2>
+      <p>Every message gets a personal reply — no bots, no auto-responders.</p>
+    </div>
+    <div class="uses-grid">
+      <div class="use-card">
+        <div class="use-icon">✍️</div>
+        <div class="use-title">Novelists &amp; Authors</div>
+        <div class="use-desc">Questions about Forge features, Refinery suggestions, or getting the most out of the writing coach for your specific genre.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🎓</div>
+        <div class="use-title">Educators &amp; Writing Coaches</div>
+        <div class="use-desc">Studio plan inquiries, classroom licensing, and how Master Prose integrates into creative writing programs and MFA courses.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">📰</div>
+        <div class="use-title">Press &amp; Journalists</div>
+        <div class="use-desc">Interview requests, press kit downloads, and media inquiries about the Master Prose ecosystem and our approach to AI writing tools.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🤝</div>
+        <div class="use-title">Partners &amp; Publishers</div>
+        <div class="use-desc">Integration partnerships, white-label inquiries, and API access discussions for publishing houses and author service companies.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">💼</div>
+        <div class="use-title">Investors</div>
+        <div class="use-desc">Funding discussions, pitch deck requests, and conversations about the future of AI-assisted long-form writing and self-publishing.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">💬</div>
+        <div class="use-title">Feedback &amp; Ideas</div>
+        <div class="use-desc">Feature requests, bug reports, and suggestions from our community of writers. Your ideas have shaped every version of the platform.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MINI FAQ ══════════════════════════════════════════════════ -->
+<section class="faq-mini">
+  <div class="faq-inner">
+    <h2>Before you write</h2>
+    <div class="faq-item">
+      <div class="faq-q">How quickly will you respond?</div>
+      <div class="faq-a">We aim to reply to every message within one business day (Monday–Friday). For urgent matters, include "URGENT" in your subject line and we'll prioritise it.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">I'm having a technical issue with one of the apps. Who do I contact?</div>
+      <div class="faq-a">Use this form and select your relevant application in the subject line. For Pro and Studio subscribers, email support is priority — we'll respond within 4 hours during business hours.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I request a demo or walkthrough?</div>
+      <div class="faq-a">Absolutely. Mention "demo request" in your message and we'll schedule a 30-minute walkthrough of the applications most relevant to your work.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are you open to guest posts or writing contributions?</div>
+      <div class="faq-a">Yes — we're always looking for writers with genuine expertise in craft, publishing, or the author business to contribute to the Master Prose blog. Pitch us your idea.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

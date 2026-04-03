@@ -1,0 +1,667 @@
+/*
+Theme Name:   Master Prose Child
+Theme URI:    https://masterprose.com
+Description:  Master Prose Child Theme for Astra. Official brand design system:
+              deep navy primary, warm gold CTAs, cream tapestry backgrounds.
+              Logos: MP quill-pen mark, F/R/S/G letterform apps, gold nib accent.
+              Eliminates all peach/ember/plum — replaced with navy + gold.
+Author:       Master Prose
+Template:     astra
+Version:      2.0.0
+License:      GNU General Public License v2 or later
+Text Domain:  masterprose-child
+*/
+
+/* ============================================================
+   MASTER PROSE OFFICIAL BRAND SYSTEM v2.0
+   Derived from brand logos: navy quill + gold nib on cream texture
+   ============================================================
+
+   COLORS
+   ─────────────────────────────────────────────────────────
+   Navy (primary brand):        #1a3055
+   Navy Dark (headers/footer):  #0f1f38
+   Navy Mid (hover):            #2a4a7f
+   Navy Tint bg:                rgba(26,48,85,0.08)
+   Navy Tint border:            rgba(26,48,85,0.18)
+
+   Gold (all CTAs — replaces peach/ember): #c9a84c
+   Gold Dark (hover):           #a8872e
+   Gold Light:                  #d4b96a
+   Gold Tint bg:                rgba(201,168,76,0.12)
+   Gold Tint border:            rgba(201,168,76,0.28)
+
+   Cream (page bg — with tapestry texture): #f0ebe0
+   Cream 2 (alt sections):      #e5dfd0
+   Cream Card:                  #f7f4ed
+   Cream Hover:                 #ddd7c8
+   Border:                      #d4cdc0
+   Border Light:                #c8c1b4
+
+   Ink (text on cream):         #1a3055  (navy — not black)
+   Body text:                   #3d4a5c
+   Muted text:                  #6b7280
+   Subtle text:                 #9aa0ab
+
+   TAPESTRY TEXTURE
+   ─────────────────────────────────────────────────────────
+   Applied via CSS background-image on .mp-texture class
+   and body. Mimics the linen/paper texture in the logos.
+
+   FONTS
+   ─────────────────────────────────────────────────────────
+   Display / H1-H2:  Playfair Display, 600-700
+   Body / UI:        IBM Plex Sans, 400-600
+   Editorial / Blog: IBM Plex Serif, 400-500
+   ============================================================ */
+
+/* ── CSS Custom Properties ────────────────────────────────── */
+:root {
+  /* Navy family */
+  --mp-navy:           #1a3055;
+  --mp-navy-dark:      #0f1f38;
+  --mp-navy-mid:       #2a4a7f;
+  --mp-navy-light:     #3d5a8a;
+  --mp-navy-bg:        rgba(26, 48, 85, 0.07);
+  --mp-navy-border:    rgba(26, 48, 85, 0.16);
+
+  /* Gold family — PRIMARY CTA (replaces all peach/ember) */
+  --mp-gold:           #c9a84c;
+  --mp-gold-dark:      #a8872e;
+  --mp-gold-light:     #d4b96a;
+  --mp-gold-pale:      #e8d49a;
+  --mp-gold-bg:        rgba(201, 168, 76, 0.10);
+  --mp-gold-border:    rgba(201, 168, 76, 0.28);
+
+  /* Cream / texture family */
+  --mp-cream:          #f0ebe0;
+  --mp-cream-2:        #e5dfd0;
+  --mp-cream-card:     #f7f4ed;
+  --mp-cream-hover:    #ddd7c8;
+  --mp-border:         #d4cdc0;
+  --mp-border-light:   #c8c1b4;
+
+  /* Text */
+  --mp-ink:            #1a3055;   /* Navy — used for headings */
+  --mp-body:           #3d4a5c;   /* Dark slate for body */
+  --mp-muted:          #6b7280;   /* Mid gray-blue */
+  --mp-subtle:         #9aa0ab;   /* Light muted */
+
+  /* Utility */
+  --mp-emerald:        #10b981;   /* Success / check marks */
+  --mp-red:            #ef4444;   /* Error */
+
+  /* Spacing */
+  --mp-radius-sm:      6px;
+  --mp-radius-md:      12px;
+  --mp-radius-lg:      20px;
+  --mp-radius-xl:      28px;
+
+  /* Shadows */
+  --mp-shadow-sm:  0 2px 8px rgba(26, 48, 85, 0.08);
+  --mp-shadow-md:  0 8px 24px rgba(26, 48, 85, 0.12);
+  --mp-shadow-lg:  0 20px 60px rgba(26, 48, 85, 0.16);
+  --mp-shadow-gold:0 8px 24px rgba(201, 168, 76, 0.30);
+
+  --mp-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Tapestry texture SVG (matches logo backgrounds) ─────── */
+/* Applied to body and texture sections */
+.mp-texture,
+body {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: var(--texture);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body,
+.site, p, li, td, input, textarea, select {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--mp-cream);
+  color: var(--mp-body);
+}
+
+h1, h2, h3, h4,
+.site-title, .ast-site-title,
+.page-title, .entry-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--mp-ink);
+}
+
+a {
+  color: var(--mp-navy);
+  transition: var(--mp-transition);
+}
+a:hover { color: var(--mp-gold-dark); }
+
+/* ── Astra Header ─────────────────────────────────────────── */
+.site-header, #masthead {
+  background: rgba(240, 235, 224, 0.94) !important;
+  border-bottom: 1px solid var(--mp-border) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 1px 16px rgba(26,48,85,0.06) !important;
+}
+
+.site-title a, .ast-site-name a {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.4rem !important;
+  color: var(--mp-navy) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.main-header-menu .menu-item > a,
+.ast-nav-menu .menu-item > a {
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  color: var(--mp-muted) !important;
+  transition: var(--mp-transition) !important;
+}
+
+.main-header-menu .menu-item > a:hover,
+.main-header-menu .current-menu-item > a {
+  color: var(--mp-navy) !important;
+}
+
+.main-header-menu .sub-menu,
+.ast-nav-menu .sub-menu {
+  background: var(--mp-cream-card) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: var(--mp-radius-md) !important;
+  box-shadow: var(--mp-shadow-md) !important;
+}
+
+.main-header-menu .sub-menu .menu-item > a {
+  color: var(--mp-muted) !important;
+}
+
+.main-header-menu .sub-menu .menu-item > a:hover {
+  color: var(--mp-navy) !important;
+  background: var(--mp-navy-bg) !important;
+}
+
+/* Header CTA — Gold button */
+.ast-header-custom-widget .wp-block-button__link,
+.header-cta-btn {
+  background: var(--mp-gold) !important;
+  color: var(--mp-navy-dark) !important;
+  border-radius: var(--mp-radius-sm) !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  padding: 10px 22px !important;
+  border: none !important;
+  box-shadow: 0 2px 10px var(--mp-gold-bg) !important;
+  transition: var(--mp-transition) !important;
+}
+.ast-header-custom-widget .wp-block-button__link:hover,
+.header-cta-btn:hover {
+  background: var(--mp-gold-dark) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ── Astra Footer ─────────────────────────────────────────── */
+.site-footer, #colophon, .footer-widget-area {
+  background: var(--mp-navy-dark) !important;
+  border-top: none !important;
+}
+
+.site-footer p, .site-footer li,
+#colophon p, #colophon li {
+  color: rgba(240, 235, 224, 0.60) !important;
+}
+
+.site-footer .widget-title, #colophon .widget-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  color: var(--mp-cream) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase !important;
+}
+
+.site-footer a, #colophon a {
+  color: rgba(240, 235, 224, 0.55) !important;
+}
+.site-footer a:hover, #colophon a:hover {
+  color: var(--mp-gold) !important;
+}
+
+/* ══ UTILITY CLASSES ═════════════════════════════════════════ */
+
+/* Sections */
+.mp-section-cream {
+  background: var(--mp-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  padding: 80px 0;
+}
+
+.mp-section-cream-2 {
+  background: var(--mp-cream-2);
+  padding: 80px 0;
+}
+
+.mp-section-card {
+  background: var(--mp-cream-card);
+  padding: 80px 0;
+}
+
+.mp-section-navy {
+  background: var(--mp-navy-dark);
+  padding: 80px 0;
+}
+
+.mp-section-navy-mid {
+  background: var(--mp-navy);
+  padding: 80px 0;
+}
+
+/* Cards */
+.mp-card {
+  background: var(--mp-cream-card);
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius-lg);
+  padding: 28px;
+  transition: var(--mp-transition);
+}
+
+.mp-card:hover {
+  border-color: var(--mp-navy-border);
+  transform: translateY(-3px);
+  box-shadow: var(--mp-shadow-lg);
+}
+
+.mp-card-white {
+  background: #fff;
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius-lg);
+  padding: 28px;
+  box-shadow: var(--mp-shadow-sm);
+  transition: var(--mp-transition);
+}
+
+.mp-card-white:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mp-shadow-lg);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+
+/* PRIMARY — Gold (all main CTAs) */
+.mp-btn-primary,
+.wp-block-button.is-style-mp-primary .wp-block-button__link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--mp-gold) !important;
+  color: var(--mp-navy-dark) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 14px 28px !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: var(--mp-transition) !important;
+  text-decoration: none !important;
+  box-shadow: var(--mp-shadow-gold) !important;
+  letter-spacing: 0.01em !important;
+}
+
+.mp-btn-primary:hover {
+  background: var(--mp-gold-dark) !important;
+  transform: translateY(-2px) !important;
+  color: var(--mp-navy-dark) !important;
+}
+
+/* SECONDARY — Navy outline */
+.mp-btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  color: var(--mp-navy) !important;
+  border: 1.5px solid var(--mp-navy) !important;
+  border-radius: 8px !important;
+  padding: 12px 26px !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--mp-transition) !important;
+  text-decoration: none !important;
+}
+
+.mp-btn-secondary:hover {
+  background: var(--mp-navy) !important;
+  color: var(--mp-cream) !important;
+}
+
+/* Navy filled */
+.mp-btn-navy {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--mp-navy) !important;
+  color: var(--mp-cream) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 14px 28px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  transition: var(--mp-transition) !important;
+  text-decoration: none !important;
+}
+
+.mp-btn-navy:hover {
+  background: var(--mp-navy-dark) !important;
+  color: var(--mp-cream) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Ghost (cream bg) */
+.mp-btn-ghost {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--mp-cream-hover) !important;
+  color: var(--mp-navy) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: 8px !important;
+  padding: 14px 28px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: var(--mp-transition) !important;
+  text-decoration: none !important;
+}
+
+.mp-btn-ghost:hover {
+  border-color: var(--mp-navy) !important;
+  color: var(--mp-navy) !important;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+.mp-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--mp-ink);
+}
+
+.mp-subhead {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--mp-muted);
+}
+
+.mp-overline {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mp-muted);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.mp-overline-gold {
+  color: var(--mp-gold-dark);
+}
+
+.mp-overline-navy {
+  color: var(--mp-navy);
+}
+
+/* Gradient text */
+.mp-gradient-navy {
+  background: linear-gradient(135deg, #1a3055 0%, #2a4a7f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mp-gradient-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #d4b96a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mp-gradient-full {
+  background: linear-gradient(135deg, #1a3055 0%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+.mp-badge-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--mp-navy-bg);
+  color: var(--mp-navy);
+  border: 1px solid var(--mp-navy-border);
+  border-radius: 50px;
+  padding: 5px 14px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.mp-badge-gold {
+  background: var(--mp-gold-bg);
+  color: var(--mp-gold-dark);
+  border: 1px solid var(--mp-gold-border);
+  border-radius: 50px;
+  padding: 5px 14px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ── Callouts ─────────────────────────────────────────────── */
+.mp-callout-gold {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+  border: 1px solid var(--mp-gold-border);
+  border-radius: var(--mp-radius-xl);
+  padding: 56px 48px;
+}
+
+.mp-callout-navy {
+  background: var(--mp-navy);
+  border-radius: var(--mp-radius-xl);
+  padding: 56px 48px;
+}
+
+.mp-callout-dark {
+  background: var(--mp-navy-dark);
+  border-radius: var(--mp-radius-xl);
+  padding: 56px 48px;
+}
+
+/* ── App icon colors — updated to navy/gold family ────────── */
+.mp-app-icon-forge     { background: linear-gradient(135deg, #1a3055, #2a4a7f); }
+.mp-app-icon-refinery  { background: linear-gradient(135deg, #c9a84c, #a8872e); }
+.mp-app-icon-gutenberg { background: linear-gradient(135deg, #10b981, #059669); }
+.mp-app-icon-scrybe    { background: linear-gradient(135deg, #1a3055, #c9a84c); }
+
+/* ── Stats ────────────────────────────────────────────────── */
+.mp-stat-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--mp-navy);
+  line-height: 1;
+}
+
+.mp-stat-label {
+  font-size: 0.8rem;
+  color: var(--mp-muted);
+  margin-top: 6px;
+}
+
+/* ── Pricing ──────────────────────────────────────────────── */
+.mp-pricing-card {
+  background: var(--mp-cream-card);
+  border: 1px solid var(--mp-border);
+  border-radius: var(--mp-radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--mp-transition);
+}
+
+.mp-pricing-card.featured {
+  background: var(--mp-navy);
+  border-color: var(--mp-navy);
+  box-shadow: var(--mp-shadow-lg);
+}
+
+/* ── Check lists ──────────────────────────────────────────── */
+.mp-check-list { list-style: none; padding: 0; margin: 0; }
+
+.mp-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--mp-muted);
+  padding: 5px 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.mp-check-list li::before {
+  content: "✓";
+  color: var(--mp-gold);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Timeline ─────────────────────────────────────────────── */
+.mp-timeline { position: relative; padding-left: 36px; }
+
+.mp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--mp-navy), var(--mp-gold));
+  border-radius: 2px;
+}
+
+.mp-timeline-item { position: relative; margin-bottom: 40px; }
+
+.mp-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -42px; top: 8px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--mp-gold);
+  border: 2px solid var(--mp-cream);
+  box-shadow: 0 0 0 3px var(--mp-gold-bg);
+}
+
+/* ── Blog ─────────────────────────────────────────────────── */
+.entry-content, .post-content, .wp-block-post-content {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--mp-body);
+}
+
+.entry-content h2, .post-content h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--mp-navy);
+  margin-top: 2.5em;
+}
+
+.entry-content blockquote, .post-content blockquote {
+  border-left: 3px solid var(--mp-gold);
+  padding: 16px 20px 16px 24px;
+  color: var(--mp-navy);
+  font-style: italic;
+  margin: 2em 0;
+  background: var(--mp-gold-bg);
+  border-radius: 0 var(--mp-radius-sm) var(--mp-radius-sm) 0;
+}
+
+/* ── Contact Forms ────────────────────────────────────────── */
+.wpcf7-form input, .wpcf7-form textarea,
+.wpforms-field input, .wpforms-field textarea {
+  background: var(--mp-cream-card) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: var(--mp-radius-sm) !important;
+  color: var(--mp-ink) !important;
+  padding: 12px 16px !important;
+  font-family: 'IBM Plex Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  transition: var(--mp-transition) !important;
+  width: 100%;
+}
+
+.wpcf7-form input:focus, .wpcf7-form textarea:focus,
+.wpforms-field input:focus, .wpforms-field textarea:focus {
+  border-color: var(--mp-navy) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px var(--mp-navy-bg) !important;
+}
+
+.wpcf7-submit, .wpforms-submit {
+  background: var(--mp-gold) !important;
+  color: var(--mp-navy-dark) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 14px 36px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer !important;
+  transition: var(--mp-transition) !important;
+}
+
+.wpcf7-submit:hover, .wpforms-submit:hover {
+  background: var(--mp-gold-dark) !important;
+}
+
+/* ── Astra overrides for global colors ────────────────────── */
+.ast-highlight-color, .ast-button-custom-text { color: var(--mp-navy-dark) !important; }
+.ast-button-bg { background: var(--mp-gold) !important; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--mp-cream-2); }
+::-webkit-scrollbar-thumb { background: var(--mp-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mp-navy); }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .mp-callout-gold, .mp-callout-navy, .mp-callout-dark { padding: 36px 24px; }
+  .mp-pricing-card { padding: 24px; }
+  .mp-stat-number { font-size: 2.2rem; }
+  .main-header-menu {
+    background: var(--mp-cream-card) !important;
+    border-top: 1px solid var(--mp-border) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mp-btn-primary, .mp-btn-secondary, .mp-btn-navy, .mp-btn-ghost {
+    width: 100%; justify-content: center;
+  }
+}
